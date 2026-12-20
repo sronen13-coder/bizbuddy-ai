@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f7fb"><title>BizBuddy AI · Local AI test</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f7fb;color:#1b2037;font:16px/1.5 -apple-system,BlinkMacSystemFont,Segoe UI,sans-serif}header{background:#fff;border-bottom:1px solid #e5e5ee;padding:15px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-size:20px;font-weight:800;letter-spacing:-.6px}.logo{display:inline-grid;place-items:center;width:35px;height:35px;background:#5742d7;border-radius:10px;color:#fff;margin-right:8px}a{color:#5742d7;font-weight:700;text-decoration:none}main{max-width:640px;margin:auto;padding:25px 17px 70px}h1{font-size:36px;letter-spacing:-1.3px;line-height:1.1;margin:14px 0}h2{font-size:21px;margin:0 0 8px}.badge{display:inline-block;background:#eeebff;color:#5742d7;font-weight:750;font-size:12px;padding:5px 10px;border-radius:99px}.muted{color:#6c7083;font-size:14px}.card{background:white;border:1px solid #e5e5ee;border-radius:18px;padding:20px;margin-top:18px}label{display:block;font-size:14px;font-weight:700;margin:14px 0 6px}select,button{font:inherit;border-radius:11px;width:100%;min-height:46px}select{border:1px solid #dcdce7;background:#fff;color:#1b2037;padding:10px}button{border:0;background:#5742d7;color:white;font-weight:750;padding:12px;margin-top:14px;cursor:pointer}button:disabled{opacity:.55;cursor:default}.secondary{background:#eeebff;color:#5742d7}.notice{font-size:13px;background:#f1efff;color:#4c3c9a;padding:12px;border-radius:12px;margin:14px 0}.output{white-space:pre-wrap;overflow-wrap:anywhere;background:#f8f8fc;border-radius:12px;padding:15px;margin-top:12px;min-height:60px}progress{width:100%;accent-color:#5742d7}button:focus-visible,select:focus-visible{outline:2px solid #9486f4;outline-offset:2px}[hidden]{display:none!important}
+</style></head>
+<body><header><div class="brand"><span class="logo">✦</span>BizBuddy AI</div><a href="./index.html">← Studio</a></header>
+<main><span class="badge">EXPERIMENTAL · ON-DEVICE</span><h1>Test real AI on your phone.</h1><p class="muted">A small open-source model will attempt to generate a fresh caption directly on this device. No paid API or account is connected.</p>
+<section class="card"><h2>1. Device check</h2><p id="support" class="muted" role="status">Checking browser…</p><button id="check" class="secondary">Check compatibility again</button>
+<div class="notice">First load can download hundreds of MB of model and runtime files. Use Wi-Fi, leave space on your device, and exit if the phone gets hot or Safari reloads. No download starts until you tap the button below.</div>
+<button id="load" disabled>Download and load AI model</button><progress id="progress" max="1" value="0" hidden></progress><p id="status" class="muted" role="status" aria-live="polite">Waiting to load model.</p></section>
+<section class="card"><h2>2. Generate a sample caption</h2><p class="muted">Start with fictional business examples. This is an AI compatibility experiment, not a finished content service.</p>
+<label for="business">Sample business</label><select id="business"><option value="Sunny Side Bakery introducing its weekend pastries">Sunny Side Bakery — weekend pastries</option><option value="Maple Bookshop showcasing new books">Maple Bookshop — new books</option><option value="Bright Desk Tutoring sharing study tips">Bright Desk Tutoring — study tips</option><option value="Little Leaf Plant Shop sharing easy plant care tips">Little Leaf Plant Shop — plant care</option></select>
+<label for="voice">Brand voice</label><select id="voice"><option>Friendly</option><option>Professional</option><option>Playful</option><option>Elegant</option></select>
+<button id="generate" disabled>✦ Generate with local AI</button><div class="output" id="result" aria-live="polite">AI output will appear here.</div><button id="copy" class="secondary" disabled>Copy caption</button><p class="muted">Review the draft carefully. Small models may produce inaccurate or unsuitable text. No content is automatically posted.</p></section>
+</main>
+<script type="module">
+const $=id=>document.getElementById(id);
+let engine=null,busy=false,compatible=false,modelId='';
+const forbidden=/\b(gambling|casino|sportsbook|betting|vape|vaping|nicotine|tobacco|alcohol|liquor|beer|wine|cannabis|marijuana|firearms|pornography|suicide|self.harm|sexual|explicit)\b/i;
+async function check(){
+ if(busy)return;compatible=false;$('load').disabled=true;$('support').textContent='Checking GPU support…';
+ try{if(!navigator.gpu)throw Error('WebGPU is unavailable in this browser. Try Safari on an up-to-date iOS version. The original template studio will still work.');
+ const adapter=await navigator.gpu.requestAdapter();if(!adapter)throw Error('No usable GPU adapter was found. The original template studio will still work.');
+ modelId=adapter.features.has('shader-f16')?'SmolLM2-360M-Instruct-q4f16_1-MLC':'SmolLM2-360M-Instruct-q4f32_1-MLC';compatible=true;
+ $('support').textContent='WebGPU is available. A small model can now be tested; there is no guarantee it will fit in memory.';$('load').disabled=!!engine;
+ }catch(e){$('support').textContent=e.message}
+}
+$('check').onclick=check;
+$('load').onclick=async()=>{
+ if(!compatible||busy||engine)return;busy=true;$('load').disabled=true;$('check').disabled=true;$('progress').hidden=false;$('status').textContent='Loading runtime…';
+ try{
+  const {CreateMLCEngine}=await import('https://esm.run/@mlc-ai/web-llm@0.2.89');
+  engine=await CreateMLCEngine(modelId,{initProgressCallback:p=>{$('progress').value=Math.max(0,Math.min(1,p.progress||0));$('status').textContent=p.text||'Loading model…'}},{context_window_size:1024});
+  $('progress').value=1;$('status').textContent='Model loaded. Try a sample caption!';$('generate').disabled=false;
+ }catch(e){engine=null;$('status').textContent='Model could not load. Your device may lack memory or the download may be unavailable. You can retry on Wi-Fi, or keep using the template studio.';console.warn('Local model load failed',e?.message)}
+ finally{busy=false;$('load').disabled=!!engine;$('check').disabled=false}
+};
+$('generate').onclick=async()=>{
+ if(!engine||busy)return;busy=true;$('generate').disabled=true;$('copy').disabled=true;$('check').disabled=true;$('result').textContent='Generating on this device…';
+ try{const completion=await engine.chat.completions.create({messages:[{role:'system',content:'You write only short family-friendly marketing captions for ordinary safe businesses. Do not make up prices, discounts, guarantees, personal data, testimonials or business facts. No age-restricted products, explicit, harmful, or dangerous content. Return one short caption only.'},{role:'user',content:'Write a '+$('voice').value+' Instagram caption for '+$('business').value+'. Use 2 short sentences, no invented facts.'}],temperature:0.7,max_tokens:100});
+ const content=completion.choices?.[0]?.message?.content?.trim();
+ if(!content||forbidden.test(content))throw Error('No suitable caption');$('result').textContent=content;$('copy').disabled=false;
+ }catch(e){$('result').textContent='No suitable AI draft was produced. Try a different sample or return to the template studio.'}
+ finally{busy=false;$('generate').disabled=false;$('check').disabled=false}
+};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('result').textContent);$('copy').textContent='Copied!'}catch{$('copy').textContent='Select and copy text manually'}};
+check();
+</script></body></html>
