@@ -1,88 +1,59 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BizBuddy AI — Marketing made easier</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f7f7fb"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="BizBuddy"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><title>BizBuddy AI — Content studio</title>
 <style>
-:root{--ink:#172235;--muted:#657187;--paper:#f7f8fb;--line:#e5e9f0;--blue:#5368e8;--blue2:#4054d4;--mint:#dff6ee}
-*{box-sizing:border-box}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;background:var(--paper);color:var(--ink)}
-header{display:flex;align-items:center;justify-content:space-between;padding:18px max(22px,calc((100% - 1080px)/2));background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0}
-.brand{font-weight:800;font-size:20px;letter-spacing:-.5px}.brand span{color:var(--blue)}nav{display:flex;gap:20px}nav a{color:var(--muted);text-decoration:none;font-size:14px}
-main{max-width:1080px;margin:auto;padding:54px 22px}.hero{text-align:center;max-width:720px;margin:0 auto 36px}.pill{display:inline-block;background:#e9edff;color:#4054c8;border-radius:30px;padding:7px 12px;font-size:12px;font-weight:700}.hero h1{font-size:clamp(36px,6vw,58px);letter-spacing:-2px;line-height:1.04;margin:18px 0 14px}.hero p{font-size:17px;color:var(--muted);line-height:1.6;margin:0}
-.panel{background:white;border:1px solid var(--line);border-radius:22px;box-shadow:0 12px 35px #24324a0c;padding:26px;max-width:820px;margin:0 auto}
-.panel h2{margin:0 0 6px;font-size:22px}.sub{color:var(--muted);font-size:14px;margin:0 0 22px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}label{font-size:13px;font-weight:700}input,select,textarea{font:inherit;width:100%;padding:12px 13px;border:1px solid #dce2ec;border-radius:11px;background:#fff;color:var(--ink);outline:none}input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #5368e81a}textarea{min-height:85px;resize:vertical}
-button{border:0;border-radius:12px;background:var(--blue);color:#fff;padding:13px 18px;font-weight:750;font-size:14px;cursor:pointer}button:hover{background:var(--blue2)}button.secondary{background:#eef0ff;color:#3e51c5}.actions{display:flex;gap:10px;align-items:center;margin-top:18px;flex-wrap:wrap}
-#results{display:none;margin-top:24px;border-top:1px solid var(--line);padding-top:22px}#results h3{margin:0 0 14px}.post{border:1px solid var(--line);border-radius:14px;padding:15px;margin:10px 0;background:#fcfcfe}.post strong{display:block;margin-bottom:7px}.post p{white-space:pre-wrap;line-height:1.55;color:#39465b;margin:0 0 10px;font-size:14px}.tag{font-size:11px;color:#5969d9;font-weight:800;text-transform:uppercase;letter-spacing:.5px}
-.pricing{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:820px;margin:28px auto}.pricecard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}.pricecard.featured{border:2px solid var(--blue)}.pricecard h3{margin:0 0 8px}.pricecard p{color:var(--muted);font-size:14px;line-height:1.5}.price{font-size:27px;font-weight:800;margin:12px 0}.pricecard ul{padding-left:18px;color:#4b5870;font-size:14px;line-height:1.9}
-footer{text-align:center;padding:28px;color:#8791a2;font-size:12px}
-@media(max-width:640px){nav{gap:12px}nav a{font-size:12px}.grid,.pricing{grid-template-columns:1fr}.field.full{grid-column:auto}.panel{padding:19px}main{padding-top:38px}}
-</style>
-</head>
-<body>
-<header><div class="brand">✦ BizBuddy<span> AI</span></div><nav><a href="#generator">Generator</a><a href="#plans">Plans</a></nav></header>
-<main>
-<section class="hero"><span class="pill">YOUR BUSINESS, YOUR MARKETING BUDDY</span><h1>Make marketing<br>feel a whole lot easier.</h1><p>Get practical social media ideas and a simple weekly content plan for almost any business.</p></section>
-<section class="panel" id="generator">
-<h2>Let's make your content plan</h2><p class="sub">Tell BizBuddy a little about your business to get started.</p>
-<div class="grid">
-<div class="field"><label for="business">Business name</label><input id="business" placeholder="e.g. Sunny Side Bakery"></div>
-<div class="field"><label for="type">Business type</label><input id="type" placeholder="e.g. bakery, tutoring, cleaning"></div>
-<div class="field"><label for="goal">Main goal</label><select id="goal"><option>Get more customers</option><option>Promote a product or service</option><option>Grow social media</option><option>Announce something new</option><option>Build customer loyalty</option></select></div>
-<div class="field"><label for="platform">Main platform</label><select id="platform"><option>Instagram</option><option>TikTok</option><option>Facebook</option><option>LinkedIn</option><option>A mix of platforms</option></select></div>
-<div class="field"><label for="voice">Brand personality</label><select id="voice"><option>Friendly and fun</option><option>Professional and helpful</option><option>Trendy and energetic</option><option>Minimal and elegant</option></select></div>
-<div class="field"><label for="offer">What are you promoting?</label><input id="offer" placeholder="e.g. new menu, spring sale, appointments"></div>
-<div class="field full"><label for="details">Anything else we should know?</label><textarea id="details" placeholder="Describe your ideal customers, location (optional), or what makes your business special. Don't include private customer information."></textarea></div>
-</div>
-<div class="actions"><button id="generate">Create my 7-day plan</button><button class="secondary" id="clear" type="button">Clear form</button></div>
-<div id="results" aria-live="polite"><h3>Your starter content plan</h3><div id="posts"></div><button class="secondary" id="copy" type="button">Copy plan</button><p class="sub" style="margin-top:12px">Prototype note: these are starter templates, not live AI-generated recommendations yet.</p></div>
-</section>
-<section id="plans" class="pricing">
-<div class="pricecard"><h3>Free</h3><div class="price">$0</div><p>Try the core content-planning experience.</p><ul><li>Starter 7-day plan</li><li>Basic post prompts</li><li>One main social platform</li></ul></div>
-<div class="pricecard featured"><h3>Premium <span class="pill">COMING LATER</span></h3><div class="price">Coming soon</div><p>For businesses that want more ways to plan and create.</p><ul><li>Multi-platform campaigns</li><li>More brand voice options</li><li>Longer content calendars</li><li>Advanced marketing ideas</li></ul><button type="button" class="secondary" onclick="alert('Premium is only a preview. No payment is collected.')">Preview Premium</button></div>
-</section>
-</main>
-<footer>BizBuddy AI · Early prototype · Review all content before publishing.</footer>
+:root{--ink:#1b2037;--soft:#71758a;--bg:#f7f7fb;--card:#fff;--line:#e5e5ee;--purple:#5742d7;--light:#eeebff;--green:#227d64}*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{cursor:default;opacity:.55}header{background:white;border-bottom:1px solid var(--line);padding:13px max(18px,calc((100vw - 1120px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:3}.brand{display:flex;gap:10px;align-items:center;font-size:20px;font-weight:800;letter-spacing:-.7px}.logo{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:var(--purple);color:white;font-size:23px}.brand em{font-style:normal;color:var(--purple)}.demo{font-size:11px;white-space:nowrap;background:#e4f5ee;color:#226c56;padding:6px 10px;border-radius:30px;font-weight:700}main{max-width:1156px;margin:auto;padding:32px 18px 110px}.kicker{font-size:12px;color:var(--purple);font-weight:800;letter-spacing:1.1px;text-transform:uppercase}h1{font-size:clamp(32px,5vw,50px);letter-spacing:-1.8px;line-height:1.08;margin:8px 0 12px}h2{font-size:22px;letter-spacing:-.65px;margin:0 0 5px}h3{margin:0 0 8px}.muted{color:var(--soft);font-size:14px;margin:5px 0}.hero{margin-bottom:24px}.tabs{display:flex;gap:5px;background:#eeeef5;padding:5px;border-radius:14px;margin-bottom:24px;max-width:470px}.tabs button{flex:1;border:0;background:transparent;color:var(--soft);font-size:14px;font-weight:700;padding:10px 4px;border-radius:10px}.tabs button[aria-selected=true]{color:var(--purple);background:white;box-shadow:0 2px 6px #17172a0b}.layout{display:grid;grid-template-columns:minmax(0, 390px) minmax(0,1fr);gap:20px;align-items:start}.card{background:white;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 4px 14px #1a1c4010}.formgrid{display:grid;gap:14px;margin-top:20px}label{font-size:13px;font-weight:700;display:block;margin-bottom:5px}input,textarea,select{width:100%;padding:12px;border:1px solid #dcdce7;background:#fff;color:var(--ink);border-radius:11px;font-size:16px;outline:none}textarea{min-height:82px;resize:vertical}input:focus,textarea:focus,select:focus,button:focus-visible{outline:2px solid #9486f4;outline-offset:2px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}.primary,.secondary{font-weight:750;padding:12px 16px;border-radius:11px;min-height:44px;border:0}.primary{background:var(--purple);color:white}.secondary{background:var(--light);color:#4734c7}.full{width:100%}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.output-head{display:flex;gap:12px;justify-content:space-between;align-items:flex-start}.pill{font-size:11px;font-weight:750;padding:5px 9px;background:var(--light);color:var(--purple);border-radius:30px}.empty{padding:38px 12px;text-align:center;border:1px dashed #d8d5ea;border-radius:14px;margin-top:18px;background:#faf9fe}.empty .symbol{font-size:36px;color:#6553e0}.post{border:1px solid var(--line);border-radius:14px;margin-top:12px;padding:15px;overflow-wrap:anywhere}.posthead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}.post h3{font-size:16px;margin:5px 0 10px}.post p{margin:7px 0;white-space:pre-wrap;font-size:14px}.post .caption{background:#f8f8fc;padding:12px;border-radius:9px}.mini{font-size:12px;color:var(--purple);font-weight:750;border:0;background:var(--light);padding:8px 11px;border-radius:8px;min-height:36px}.plans{display:grid;grid-template-columns:1fr 1fr;gap:16px}.plan{padding:24px}.price{font-size:35px;font-weight:800;letter-spacing:-1px;margin:15px 0}.plan li{margin:12px 0}.plan ul{padding-left:20px}.plan.featured{border:2px solid var(--purple)}.notice{padding:13px 14px;border-radius:12px;background:#f1efff;color:#5142a3;font-size:13px;margin-top:14px}.savedrow{border-bottom:1px solid var(--line);padding:16px 0}.savedrow:last-child{border:0}.hidden,[hidden]{display:none!important}.error{color:#b52842;font-size:13px;margin:0}.install{margin-top:25px}.install summary{cursor:pointer;font-weight:750;padding:6px}footer{font-size:12px;color:var(--soft);text-align:center;margin-top:28px}#toast{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#25243a;color:white;padding:12px 18px;border-radius:12px;z-index:10;max-width:90vw;font-size:14px}pre{white-space:pre-wrap;font:inherit;overflow-wrap:anywhere}.status{font-size:12px;color:var(--soft);margin:10px 0}@media(max-width:760px){main{padding-top:25px}.layout,.plans{grid-template-columns:1fr}.card{padding:18px}.brand{font-size:18px}.hero{margin-bottom:20px}.tabs{max-width:none}.output-head{flex-wrap:wrap}}@media(max-width:360px){.pair{grid-template-columns:1fr}.demo{font-size:10px;padding:5px}}
+</style></head>
+<body><header><div class="brand"><span class="logo" aria-hidden="true">✦</span>BizBuddy <em>AI</em></div><span class="demo" id="modeBadge">DEMO · NO CHARGES</span></header>
+<main><section class="hero"><div class="kicker">Content studio</div><h1>Make your next<br>great post.</h1><p class="muted">Create captions, short videos and a weekly plan for your business.</p></section>
+<nav class="tabs" aria-label="Workspace"><button data-tab="studio" aria-selected="true">Create</button><button data-tab="saved" aria-selected="false">Saved plans</button><button data-tab="plans" aria-selected="false">Plans</button></nav>
+<section id="studio" class="layout"><form class="card" id="brief"><h2>Business brief</h2><p class="muted">Tell us what you want to promote.</p><div class="formgrid">
+<div><label for="business">Business name *</label><input id="business" required maxlength="80" placeholder="Sunny Side Bakery"></div><div><label for="industry">Business type *</label><input id="industry" required maxlength="100" placeholder="Bakery, clothing shop, tutor…"></div><div><label for="audience">Target audience</label><input id="audience" maxlength="120" placeholder="Local families, students…"></div>
+<div><label for="offer">Product, service or campaign *</label><textarea id="offer" required maxlength="500" placeholder="Our new weekend pastry menu"></textarea></div>
+<div class="pair"><div><label for="voice">Brand voice</label><select id="voice"><option>Friendly</option><option>Professional</option><option>Playful</option><option>Elegant</option></select></div><div><label for="goal">Goal</label><select id="goal"><option>Attract customers</option><option>Promote an offer</option><option>Build awareness</option><option>Build engagement</option></select></div></div>
+<div><label for="platform">What to create</label><select id="platform"><option value="week">7-day social calendar</option><option value="instagram">Instagram captions</option><option value="tiktok">TikTok video scripts</option><option value="facebook">Facebook posts</option><option value="linkedin">LinkedIn posts</option><option value="campaign">Marketing campaign ideas</option></select></div>
+<button class="primary full" id="generate">✦ Generate content</button><button type="button" class="secondary full" id="example">Try an example</button><p class="error" id="error" role="alert"></p></div><p class="status">Demo uses editable templates, not live AI. Avoid private information and age-restricted products or services.</p></form>
+<section class="card" id="output"><div class="output-head"><div><h2>Your content</h2><p class="muted" id="outputDesc">Your generated drafts will appear here.</p></div><span class="pill" id="resultMode">Template demo</span></div><div id="empty" class="empty"><div class="symbol">✦</div><h3>Ready when you are</h3><p class="muted">Fill out your brief or try the sample business.</p></div><div id="posts"></div><div class="actions" id="resultActions" hidden><button class="secondary" id="regenerate">Regenerate</button><button class="secondary" id="copyAll">Copy all</button><button class="primary" id="save">Save plan</button></div><p class="status" id="review" hidden>Review and customize before posting. Replace placeholders with verified details.</p></section></section>
+<section id="saved" hidden class="card"><h2>Saved plans</h2><p class="muted">Saved on this device only, not a cloud account.</p><div id="savedList"></div></section>
+<section id="plans" hidden><div class="plans"><article class="card plan"><h2>Free</h2><div class="price">$0</div><p class="muted">Explore the starter content studio.</p><ul><li>Instagram captions and TikTok scripts</li><li>7-day calendar and campaigns</li><li>Copy and save plans locally</li><li>Offline template generation</li></ul><button class="primary full" data-go="studio">Start creating</button></article><article class="card plan featured"><h2>Premium preview</h2><div class="price">Coming later</div><p class="muted">Planned features, not a subscription.</p><ul><li>30-day campaigns</li><li>Multiple brand profiles</li><li>More platform formats</li><li>Live AI and saved cloud workspace</li></ul><button disabled class="secondary full">Upgrades disabled</button></article></div><div class="notice">No payments, subscriptions or account sign-ups are enabled. Pricing will be decided after testing.</div></section>
+<details class="card install"><summary>Install BizBuddy on iPhone</summary><p class="muted">Open the published website in Safari, choose Share → Add to Home Screen, enable Open as Web App if shown, then tap Add. The demo works offline after its files are cached.</p></details><footer>BizBuddy AI 2.0 · Non-commercial prototype · No automatic posting</footer></main><div id="toast" role="status" hidden></div>
 <script>
-const $=id=>document.getElementById(id);
-const days=[
-["Monday","Helpful tip"],["Tuesday","Behind the scenes"],["Wednesday","Customer question"],["Thursday","Product or service spotlight"],["Friday","Short video idea"],["Saturday","Community post"],["Sunday","Weekly recap"]
-];
-let currentPlan="";
-$("generate").addEventListener("click",()=>{
- const name=$("business").value.trim()||"Your business";
- const type=$("type").value.trim()||"your industry";
- const goal=$("goal").value, platform=$("platform").value, voice=$("voice").value;
- const offer=$("offer").value.trim()||"what makes your business useful";
- const extra=$("details").value.trim();
- const posts=days.map(([day,kind],i)=>{
-  const ideas=[
-   `Share one practical tip that helps your customers with a common ${type} question.`,
-   `Show a small behind-the-scenes moment from ${name}.`,
-   `Ask your audience: “What's one thing you'd love to know about ${type}?”`,
-   `Highlight ${offer} and explain who it helps and why.`,
-   `Make a short video: “3 things to know before choosing a ${type} business.”`,
-   `Share a community-focused post and invite people to comment with their experiences.`,
-   `Recap the week's most useful tip and invite people to follow for more.`
-  ];
-  const caption=[
-   `A little helpful advice can go a long way. Here's one thing to remember: [add your tip]. Save this for later!`,
-   `A peek behind the scenes at ${name}. We love showing the care that goes into what we do.`,
-   `Quick question for our community: what's your biggest question about ${type}? Tell us below.`,
-   `Looking for ${offer}? We'd love to tell you more. Send us a message to learn about the options.`,
-   `Thinking about ${type}? Here are three things worth knowing. Follow along for more helpful tips.`,
-   `We love being part of this community. What's a local business you think everyone should know about?`,
-   `That's this week's roundup! Which tip was most useful to you?`
-  ][i];
-  return `<article class="post"><span class="tag">${day} · ${platform} · ${kind}</span><p><strong>Idea:</strong> ${ideas[i]}</p><p><strong>Caption starter (${voice}):</strong> ${caption}</p><p><strong>Goal:</strong> ${goal}</p></article>`;
- }).join("");
- $("posts").innerHTML=posts;
- currentPlan=`${name} — 7-day starter plan\nBusiness type: ${type}\nGoal: ${goal}\nPlatform: ${platform}\n${days.map(([d,k],i)=>`${d} — ${k}\n${["Share a practical tip.","Show behind the scenes.","Ask your audience a question.","Spotlight "+offer+".","Make a short educational video.","Create a community post.","Recap the week."][i]}`).join("\n\n")}\nExtra details: ${extra}`;
- $("results").style.display="block";
- $("results").scrollIntoView({behavior:"smooth",block:"start"});
-});
-$("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(currentPlan);$("copy").textContent="Copied!";}catch(e){$("copy").textContent="Select and copy the plan text";}});
-$("clear").addEventListener("click",()=>{["business","type","offer","details"].forEach(id=>$(id).value="");$("results").style.display="none";});
-</script>
-</body></html>
+'use strict';
+const $=id=>document.getElementById(id), fields=['business','industry','audience','offer','voice','goal','platform'];let current=null, variation=0, busy=false, toastTimer;
+const restricted=/\b(gambling|casino|sportsbook|betting|vape|vaping|nicotine|tobacco|alcohol|liquor|beer|wine|cannabis|marijuana|firearms|pornography)\b/i;
+function switchTab(id){for(const t of ['studio','saved','plans'])$(t).hidden=t!==id;document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===id)));if(id==='saved')renderSaved()}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>switchTab(b.dataset.go));
+function brief(){return Object.fromEntries(fields.map(k=>[k,$(k).value.trim()]))}
+function notify(s){$('toast').textContent=s;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,2500)}
+const day=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+function makePlan(b,v){
+ const topic=b.offer, audience=b.audience||'your customers';
+ const intros={Friendly:['Hey there!','A little something for you:','Let’s talk about'],Professional:['Here’s what to know:','A practical update:','An overview of'],Playful:['Plot twist:','Okay, quick question!','Meet your next favorite idea:'],Elegant:['A closer look.','Thoughtfully created.','Discover']};
+ const lead=intros[b.voice][v%3], cta={'Attract customers':'Ask us how to get started.','Promote an offer':'Contact us for current details.','Build awareness':'Follow along for more from '+b.business+'.','Build engagement':'Tell us your thoughts below.'}[b.goal];
+ const angles=['Helpful tip','Behind the scenes','Offer spotlight','Frequently asked question','Quick demonstration','Community conversation','Weekly recap'];
+ const idea=[`Explain one useful ${b.industry} tip for ${audience}.`,`Show how ${b.business} prepares ${topic}.`,`Introduce ${topic} and highlight one verified benefit.`,`Answer a real customer question about ${topic}.`,`Demonstrate a step related to ${topic}.`,`Ask ${audience} which topic or product they want to see next.`,`Recap the best verified insight about ${topic} from this week.`];
+ const captions=[`${lead} [Insert a useful tip about ${b.industry}]. ${cta}`,`Behind the scenes at ${b.business}: a closer look at ${topic}. [Add a real detail about your process.] ${cta}`,`${lead} ${topic} at ${b.business}. [Explain a verified benefit and availability.] ${cta}`,`Wondering about ${topic}? [Answer a common question honestly.] ${cta}`,`Here’s how we approach ${topic}: [Describe one real step.] ${cta}`,`What would you like to learn about ${b.industry}? We’d love to hear ideas from ${audience}. ${cta}`,`A week of ${topic} at ${b.business}. [Share one real highlight.] ${cta}`];
+ const platforms={instagram:'Instagram',tiktok:'TikTok',facebook:'Facebook',linkedin:'LinkedIn',campaign:'Campaign'};
+ const sequence=b.platform==='week'?['Instagram','TikTok','Facebook','Instagram','TikTok','LinkedIn','Instagram']:Array(3).fill(platforms[b.platform]);
+ return sequence.map((platform,i)=>{const n=(i+v)%7, title=angles[n], main=idea[n], caption=captions[n];let content=caption;
+ if(platform==='TikTok')content=`Hook (0–3s): “Curious about ${topic}?”\nScene (3–12s): ${main}\nScene (12–20s): Show one real example or detail.\nEnding (20–25s): ${cta}\nOn-screen text: ${title}\nCaption: ${caption}`;
+ if(platform==='Instagram')content=caption+'\n\n#'+b.industry.replace(/[^a-zA-Z0-9]/g,'')+' #SmallBusiness #'+b.business.replace(/[^a-zA-Z0-9]/g,'');
+ if(platform==='LinkedIn')content=`One lesson from working in ${b.industry}: [Add a verified insight]. ${caption}`;
+ if(platform==='Campaign')content=`Objective: ${b.goal}\nAudience: ${audience}\nConcept: ${main}\nChannels: social post, website announcement, optional email to opted-in subscribers.\nMeasure: Relevant inquiries and engagement.\nDraft: ${caption}`;
+ return {label:b.platform==='week'?day[i]+' · '+platform:platform+' · Draft '+(i+1),title,idea:main,content};});
+}
+function el(tag,cls,txt){const a=document.createElement(tag);if(cls)a.className=cls;if(txt!==undefined)a.textContent=txt;return a}
+function show(plan){current=plan;$('empty').hidden=true;$('posts').replaceChildren();$('outputDesc').textContent=plan.business+' · '+plan.posts.length+' drafts';$('resultMode').textContent=plan.mode==='ai'?'Live AI draft':'Template demo';for(const p of plan.posts){let a=el('article','post'),h=el('div','posthead'),button=el('button','mini','Copy');button.onclick=()=>copy(p.title+'\n'+p.idea+'\n'+p.content);h.append(el('span','pill',p.label),button);a.append(h,el('h3','',p.title),el('p','',p.idea),el('p','caption',p.content));$('posts').append(a)}$('resultActions').hidden=false;$('review').hidden=false}
+let live=false;const local=['localhost','127.0.0.1'].includes(location.hostname);
+if(local)fetch('/api/status',{cache:'no-store'}).then(x=>x.ok?x.json():null).then(x=>{if(x?.enabled===true){live=true;$('modeBadge').textContent='PRIVATE AI TEST';$('brief').querySelector('.status').textContent='Private adult-managed AI test. Your brief is sent to the AI provider. Do not include private information.'}}).catch(()=>{});
+async function generate(scroll=true){if(busy||!$('brief').reportValidity())return;const b=brief();if(!b.business||!b.industry||!b.offer){$('error').textContent='Please fill in the required fields.';return}if(restricted.test([b.business,b.industry,b.offer,b.audience].join(' '))){$('error').textContent='This demo supports general, age-appropriate businesses only.';return}$('error').textContent='';busy=true;$('generate').disabled=true;$('regenerate').disabled=true;$('generate').textContent='Creating…';try{let plan;if(live){let r=await fetch('/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});if(!r.ok)throw Error('Private AI is unavailable. Ask the adult managing the test.');let data=await r.json();plan={business:b.business,posts:data.posts,mode:'ai',brief:b}}else plan={business:b.business,posts:makePlan(b,variation),mode:'demo',brief:b};show(plan);if(scroll&&innerWidth<761)$('output').scrollIntoView({behavior:'smooth',block:'start'})}catch(e){$('error').textContent=e.message;notify(e.message)}finally{busy=false;$('generate').disabled=false;$('regenerate').disabled=false;$('generate').textContent='✦ Generate content'}}
+$('brief').onsubmit=e=>{e.preventDefault();variation=0;generate()};$('regenerate').onclick=()=>{variation++;generate(false)};
+$('example').onclick=()=>{const sample={business:'Sunny Side Bakery',industry:'Bakery',audience:'Local families',offer:'Our weekend pastry selection',voice:'Friendly',goal:'Promote an offer',platform:'week'};for(const k of fields)$(k).value=sample[k];variation=0;generate()};
+function copy(s){if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(s).then(()=>notify('Copied!'),()=>fallback(s))}else fallback(s)}
+function fallback(s){const a=el('textarea');a.value=s;document.body.append(a);a.select();try{if(!document.execCommand('copy'))throw 0;notify('Copied!')}catch{notify('Copy not available — select draft text manually.')}a.remove()}
+$('copyAll').onclick=()=>current&&copy(current.posts.map(p=>p.label+'\n'+p.title+'\n'+p.idea+'\n'+p.content).join('\n\n'));
+function saved(){try{return JSON.parse(localStorage.getItem('bizbuddy-v2-plans')||'[]')}catch{return []}}
+function writeSaved(list){try{localStorage.setItem('bizbuddy-v2-plans',JSON.stringify(list));return true}catch{notify('Device storage unavailable');return false}}
+$('save').onclick=()=>{if(!current)return;const list=saved();if(list.length>=20){notify('20 plans saved. Delete one to add another.');return}list.unshift({...current,id:Date.now(),date:new Date().toLocaleDateString()});if(writeSaved(list))notify('Saved on this device!')};
+function renderSaved(){const list=saved();$('savedList').replaceChildren();if(!list.length){$('savedList').append(el('p','muted','No saved plans yet. Generate a plan and tap Save plan.'));return}for(const p of list){let row=el('div','savedrow');row.append(el('h3','',p.business),el('p','muted',p.date+' · '+p.posts.length+' drafts · '+(p.mode==='ai'?'AI':'Demo')));let open=el('button','secondary','Open'),del=el('button','mini','Delete'),a=el('div','actions');open.onclick=()=>{for(const k of fields)$(k).value=p.brief[k]||'';show(p);switchTab('studio')};del.onclick=()=>{if(writeSaved(saved().filter(x=>x.id!==p.id)))renderSaved()};a.append(open,del);row.append(a);$('savedList').append(row)}}
+if('serviceWorker'in navigator&&(location.protocol==='https:'||local))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script></body></html>
